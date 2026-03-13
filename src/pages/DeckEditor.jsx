@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getDeck, listCards, updateCard, updateDeck } from '../services/firestore';
+import { getDeck, listCards, updateCard, updateDeck, deleteCard } from '../services/firestore';
 
 const serializeBlanks = (blanks = []) =>
   blanks
@@ -55,6 +55,12 @@ const DeckEditor = () => {
     setCards((current) =>
       current.map((card) => (card.id === cardId ? { ...card, [field]: value } : card))
     );
+  };
+
+  const onDeleteCard = async (cardId) => {
+    if (!window.confirm('Delete this card? This cannot be undone.')) return;
+    await deleteCard(id, cardId);
+    setCards((current) => current.filter((card) => card.id !== cardId));
   };
 
   const onSave = async () => {
@@ -115,7 +121,17 @@ const DeckEditor = () => {
 
         {cards.map((card, index) => (
           <div key={card.id} className="space-y-3 rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-            <div className="text-sm font-medium text-gray-500">Card {index + 1}</div>
+            <div className="flex items-center justify-between">
+              <div className="text-sm font-medium text-gray-500">Card {index + 1}</div>
+              <button
+                type="button"
+                className="text-xs px-2 py-1 rounded bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-200 hover:bg-red-200 dark:hover:bg-red-800"
+                onClick={() => onDeleteCard(card.id)}
+                title="Delete card"
+              >
+                Delete
+              </button>
+            </div>
             <div>
               <label className="block text-sm font-medium mb-1">Question</label>
               <input

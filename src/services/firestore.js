@@ -134,3 +134,7 @@ export async function listDueCards(userId, deckId) {
   const cards = await listCards(deckId);
   return cards.filter((c) => dueCardIds.includes(c.id));
 }
+
+export async function deleteCard(deckId, cardId) {
+  await deleteDoc(cardDoc(deckId, cardId));
+}
