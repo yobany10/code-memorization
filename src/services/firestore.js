@@ -28,6 +28,10 @@ export function cardsCol(deckId) {
   return collection(db, 'decks', deckId, 'cards');
 }
 
+export function cardDoc(deckId, cardId) {
+  return doc(db, 'decks', deckId, 'cards', cardId);
+}
+
 export function userProgressDoc(userId, cardId) {
   return doc(db, 'userProgress', `${userId}_${cardId}`);
 }
@@ -72,6 +76,10 @@ export async function listUserDecks(userId) {
 export async function addCard(deckId, data) {
   const ref = await addDoc(cardsCol(deckId), { createdAt: serverTimestamp(), ...data });
   return ref.id;
+}
+
+export async function updateCard(deckId, cardId, data) {
+  await updateDoc(cardDoc(deckId, cardId), data);
 }
 
 export async function listCards(deckId) {

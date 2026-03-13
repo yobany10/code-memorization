@@ -9,7 +9,7 @@ const Navbar = () => {
   return (
     <header className="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur sticky top-0 z-10">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="font-semibold text-primary-600 dark:text-primary-300">CodeMem</Link>
+        <Link to="/" className="font-semibold text-primary-600 dark:text-primary-300">Code Memorization</Link>
         <nav className="flex items-center gap-4 text-sm">
           <NavLink to="/review" className={({isActive})=> isActive? 'text-primary-600' : 'text-gray-600 dark:text-gray-300'}>Review</NavLink>
           <NavLink to="/decks" className={({isActive})=> isActive? 'text-primary-600' : 'text-gray-600 dark:text-gray-300'}>My Decks</NavLink>
