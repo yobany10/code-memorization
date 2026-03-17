@@ -6,7 +6,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -56,12 +55,14 @@ export async function getDeck(deckId) {
 }
 
 export async function listPublicDecks({ category, tag } = {}) {
-  let q = query(decksCol(), where('public', '==', true), orderBy('votes', 'desc'));
-  // Firestore requires indexes for compound; simple filters can be applied in client for brevity
+  const q = query(decksCol(), where('public', '==', true));
+  // Sort in the client to avoid requiring a composite index for the public explore page.
   const out = [];
   const snap = await getDocs(q);
   snap.forEach((d) => out.push({ id: d.id, ...d.data() }));
-  return out.filter((d) => (category ? d.category === category : true) && (tag ? (d.tags || []).includes(tag) : true));
+  return out
+    .filter((d) => (category ? d.category === category : true) && (tag ? (d.tags || []).includes(tag) : true))
+    .sort((left, right) => (right.votes || 0) - (left.votes || 0));
 }
 
 export async function listUserDecks(userId) {

@@ -13,7 +13,7 @@ const Decks = () => {
 
   const onCreate = async () => {
     if (!user) return;
-    const id = await createDeck({ name: 'New Deck', category: 'General', ownerId: user.uid, tags: [] });
+    await createDeck({ name: 'New Deck', category: 'General', ownerId: user.uid, tags: [] });
     const decks = await listUserDecks(user.uid);
     setMyDecks(decks);
   };
